@@ -1,0 +1,983 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ENSE 812 - Assignment 4 - Hafiz Muhammad Abdul Rehman</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #fafafa;
+            color: #333;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 17px;
+            line-height: 1.7;
+        }
+
+        #header {
+            background: #293746;
+            color: white;
+            padding: 30px 20px;
+        }
+
+        #headersub {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        #headersub h1 {
+            margin: 0;
+            color: white;
+            font-family: Arial, sans-serif;
+            font-size: 25px;
+        }
+
+        #headersub p {
+            color: #d6dce3;
+            margin: 5px 0 0;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 35px auto;
+            padding: 0 25px 50px;
+        }
+
+        h2, h3, h4 {
+            font-family: Arial, sans-serif;
+            color: #293746;
+            line-height: 1.35;
+        }
+
+        h2 {
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        h3 {
+            font-size: 23px;
+            margin-top: 42px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        h4 {
+            font-size: 19px;
+            margin-top: 28px;
+        }
+
+        p {
+            margin: 14px 0;
+        }
+
+        .subtitle {
+            color: #777;
+            font-family: Arial, sans-serif;
+            font-size: 15px;
+        }
+
+        .highlight {
+            background: #edf3f8;
+            border-left: 4px solid #4279a6;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 3px;
+        }
+
+        .highlight strong {
+            color: #254e73;
+            font-family: Arial, sans-serif;
+            font-size: 24px;
+        }
+
+        .highlight p {
+            margin-bottom: 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            font-family: Arial, sans-serif;
+            font-size: 15px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background: #e9edf1;
+            font-weight: bold;
+        }
+
+        tr:nth-child(even) {
+            background: #f4f6f8;
+        }
+
+        .best {
+            background: #e8f1e9 !important;
+            font-weight: bold;
+        }
+
+        figure {
+            margin: 28px auto;
+            text-align: center;
+            max-width: 850px;
+        }
+
+        figure img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border: 1px solid #ddd;
+            background: white;
+        }
+
+        figcaption {
+            margin-top: 10px;
+            color: #666;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+        }
+
+        .figure-grid {
+            display: grid;
+            grid-template-columns: repeat(
+                auto-fit, minmax(300px, 1fr)
+            );
+            gap: 25px;
+        }
+
+        .figure-grid figure {
+            width: 100%;
+        }
+
+        ul, ol {
+            padding-left: 30px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        code {
+            font-family: Consolas, monospace;
+            background: #edf0f2;
+            padding: 2px 5px;
+            font-size: 14px;
+        }
+
+        .note {
+            color: #555;
+            background: #f2f2f2;
+            padding: 15px;
+            border-left: 3px solid #aaa;
+        }
+
+        footer {
+            margin-top: 55px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            text-align: center;
+            font-family: Arial, sans-serif;
+            color: #777;
+            font-size: 14px;
+        }
+
+        @media (max-width: 700px) {
+            .container {
+                padding: 0 15px 35px;
+            }
+
+            table {
+                font-size: 12px;
+            }
+
+            th, td {
+                padding: 7px;
+            }
+
+            h2 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- STUDENT INFORMATION -->
+
+    <div id="header">
+        <div id="headersub">
+            <h1>Hafiz Muhammad Abdul Rehman</h1>
+            <p>ENSE 812 - Computer Vision</p>
+        </div>
+    </div>
+
+    <div class="container">
+
+        <h2>
+            Assignment 4: Scene Recognition
+            with Bag of Words
+        </h2>
+
+        <p class="subtitle">
+            Project Report | Feature Extraction,
+            Classification, Experimental Evaluation,
+            and Extra Credit
+        </p>
+
+        <div class="highlight">
+            <strong>Best Test Accuracy: 75.93%</strong>
+            <p>
+                Spatial Pyramid Matching (400 visual words)
+                with Linear SVM, C = 10.
+            </p>
+        </div>
+
+        <!-- SECTION 1 -->
+
+        <h3>1. Introduction</h3>
+
+        <p>
+            Scene recognition is an important computer vision
+            problem that involves identifying the semantic
+            category of an image. Examples of scene categories
+            include indoor and outdoor environments.
+        </p>
+
+        <p>
+            The objective of this assignment is to implement
+            and evaluate multiple scene recognition approaches.
+            The project begins with a simple Tiny Image
+            representation and Nearest Neighbor classifier,
+            followed by Bag-of-SIFT features and Support
+            Vector Machine classification.
+        </p>
+
+        <p>
+            Additional experiments investigate the effects
+            of visual vocabulary size, classifier parameters,
+            repeated stratified evaluation, nonlinear SVM
+            classification, and Spatial Pyramid Matching.
+        </p>
+
+        <!-- SECTION 2 -->
+
+        <h3>2. Dataset and Experimental Setup</h3>
+
+        <p>
+            The dataset contains 15 scene categories.
+            A total of 1,500 images are used for training,
+            and 1,500 images are used for testing.
+        </p>
+
+        <p>
+            The main evaluation metric is classification
+            accuracy, calculated as the percentage of
+            correctly classified test images.
+        </p>
+
+        <p>
+            The project was implemented using Python,
+            NumPy, OpenCV, cyvlfeat, scikit-learn,
+            and Matplotlib.
+        </p>
+
+        <!-- SECTION 3 -->
+
+        <h3>3. Mandatory Implementation</h3>
+
+        <h4>3.1 Tiny Image Features</h4>
+
+        <p>
+            The first method uses Tiny Image features.
+            Each image is resized to a fixed small resolution,
+            flattened into a feature vector, and normalized.
+        </p>
+
+        <p>
+            A Nearest Neighbor classifier compares the
+            test image representation against the training
+            features and predicts the category of the
+            closest training example.
+        </p>
+
+        <p>
+            <strong>Test Accuracy: 22.27%</strong>
+        </p>
+
+        <figure>
+            <img src="tiny_nn_confusion.png"
+                 alt="Tiny Image Nearest Neighbor Confusion Matrix">
+            <figcaption>
+                Figure 1: Tiny Image + Nearest Neighbor
+                confusion matrix.
+            </figcaption>
+        </figure>
+
+        <h4>3.2 Visual Vocabulary Construction</h4>
+
+        <p>
+            A visual vocabulary was constructed using
+            dense SIFT descriptors extracted from training
+            images. K-means clustering groups similar
+            descriptors into visual words.
+        </p>
+
+        <p>
+            The original vocabulary contains 200 visual
+            words. Additional vocabularies containing
+            50, 100, and 400 visual words were created
+            for experimental comparison.
+        </p>
+
+        <h4>3.3 Bag-of-SIFT Features</h4>
+
+        <p>
+            Bag-of-SIFT represents an image using a
+            histogram of visual words.
+        </p>
+
+        <p>
+            Dense SIFT descriptors are extracted from
+            each image and assigned to the nearest
+            visual word. A histogram counts these
+            assignments and is normalized to produce
+            the final image feature vector.
+        </p>
+
+        <p>
+            Bag-of-SIFT provides a more informative
+            representation than Tiny Images because
+            it captures local image patterns.
+        </p>
+
+        <p>
+            <strong>
+                Bag-of-SIFT + Nearest Neighbor
+                Test Accuracy: 53.00%
+            </strong>
+        </p>
+
+        <figure>
+            <img src="bow_nn_confusion.png"
+                 alt="Bag of SIFT Nearest Neighbor Confusion Matrix">
+            <figcaption>
+                Figure 2: Bag-of-SIFT + Nearest Neighbor
+                confusion matrix.
+            </figcaption>
+        </figure>
+
+        <h4>3.4 Linear SVM Classification</h4>
+
+        <p>
+            A Linear Support Vector Machine was trained
+            using the Bag-of-SIFT feature vectors.
+            The classifier learns decision boundaries
+            between the 15 scene categories.
+        </p>
+
+        <p>
+            The original 200-word Bag-of-SIFT model
+            achieved 67.00% test accuracy, outperforming
+            both Nearest Neighbor baselines.
+        </p>
+
+        <p>
+            <strong>
+                Bag-of-SIFT + Linear SVM
+                Test Accuracy: 67.00%
+            </strong>
+        </p>
+
+        <figure>
+            <img src="bow_svm_confusion.png"
+                 alt="Bag of SIFT Linear SVM Confusion Matrix">
+            <figcaption>
+                Figure 3: Bag-of-SIFT + Linear SVM
+                confusion matrix.
+            </figcaption>
+        </figure>
+
+        <!-- SECTION 4 -->
+
+        <h3>4. Baseline Classification Results</h3>
+
+        <table>
+            <tr>
+                <th>Feature Representation</th>
+                <th>Classifier</th>
+                <th>Test Accuracy</th>
+            </tr>
+
+            <tr>
+                <td>Tiny Images</td>
+                <td>Nearest Neighbor</td>
+                <td>22.27%</td>
+            </tr>
+
+            <tr>
+                <td>Bag-of-SIFT</td>
+                <td>Nearest Neighbor</td>
+                <td>53.00%</td>
+            </tr>
+
+            <tr>
+                <td>Bag-of-SIFT</td>
+                <td>Linear SVM</td>
+                <td>67.00%</td>
+            </tr>
+        </table>
+
+        <p>
+            The results demonstrate that feature
+            representation and classifier selection
+            strongly influence recognition performance.
+            Bag-of-SIFT improves accuracy over Tiny Images,
+            while Linear SVM improves performance
+            over Nearest Neighbor classification.
+        </p>
+
+        <!-- SECTION 5 -->
+
+        <h3>5. Experimental Design</h3>
+
+        <h4>5.1 Effect of Visual Vocabulary Size</h4>
+
+        <p>
+            Four vocabulary sizes were evaluated to
+            investigate how the number of visual words
+            affects scene recognition performance.
+        </p>
+
+        <table>
+            <tr>
+                <th>Vocabulary Size</th>
+                <th>Test Accuracy</th>
+            </tr>
+
+            <tr>
+                <td>50</td>
+                <td>58.73%</td>
+            </tr>
+
+            <tr>
+                <td>100</td>
+                <td>64.53%</td>
+            </tr>
+
+            <tr>
+                <td>200</td>
+                <td>67.00%</td>
+            </tr>
+
+            <tr>
+                <td>400</td>
+                <td>68.27%</td>
+            </tr>
+        </table>
+
+        <p>
+            Classification accuracy increased as the
+            vocabulary size increased among the
+            configurations tested.
+        </p>
+
+        <p>
+            The 400-word vocabulary achieved the
+            highest accuracy in this experiment,
+            suggesting that a larger vocabulary can
+            capture more distinctive local patterns.
+        </p>
+
+        <figure>
+            <img src="vocabulary_comparison.png"
+                 alt="Vocabulary Size Comparison">
+            <figcaption>
+                Figure 4: Classification accuracy
+                across different vocabulary sizes.
+            </figcaption>
+        </figure>
+
+        <h4>5.2 Repeated Stratified Evaluation</h4>
+
+        <p>
+            Five repeated stratified train/test splits
+            were evaluated using the fixed 200-word
+            Bag-of-SIFT representation and Linear SVM.
+        </p>
+
+        <table>
+            <tr>
+                <th>Split</th>
+                <th>Accuracy</th>
+            </tr>
+
+            <tr><td>1</td><td>66.40%</td></tr>
+            <tr><td>2</td><td>65.87%</td></tr>
+            <tr><td>3</td><td>68.13%</td></tr>
+            <tr><td>4</td><td>67.20%</td></tr>
+            <tr><td>5</td><td>68.80%</td></tr>
+        </table>
+
+        <p>
+            <strong>Mean Accuracy: 67.28%</strong>
+        </p>
+
+        <p>
+            <strong>
+                Standard Deviation:
+                1.08 percentage points
+            </strong>
+        </p>
+
+        <p>
+            These results show that classification
+            performance varies across data partitions,
+            but remains relatively consistent.
+        </p>
+
+        <figure>
+            <img src="cross_validation.png"
+                 alt="Repeated Stratified Evaluation Results">
+            <figcaption>
+                Figure 5: Accuracy across five
+                repeated stratified splits.
+            </figcaption>
+        </figure>
+
+        <h4>5.3 Linear SVM Hyperparameter Tuning</h4>
+
+        <p>
+            An 80/20 stratified training-validation split
+            was used to investigate the effect of the
+            regularization parameter C.
+        </p>
+
+        <table>
+            <tr>
+                <th>C Value</th>
+                <th>Validation Accuracy</th>
+            </tr>
+
+            <tr><td>0.01</td><td>52.67%</td></tr>
+            <tr><td>0.1</td><td>57.00%</td></tr>
+            <tr><td>1</td><td>61.33%</td></tr>
+            <tr><td>5</td><td>64.67%</td></tr>
+            <tr><td>10</td><td>60.67%</td></tr>
+            <tr><td>50</td><td>58.00%</td></tr>
+            <tr><td>100</td><td>58.33%</td></tr>
+        </table>
+
+        <p>
+            The highest validation accuracy was
+            64.67%, obtained with C = 5.
+        </p>
+
+        <p>
+            The experiment demonstrates the importance
+            of selecting an appropriate regularization
+            parameter for SVM classification.
+        </p>
+
+        <figure>
+            <img src="svm_validation.png"
+                 alt="SVM Hyperparameter Validation Results">
+            <figcaption>
+                Figure 6: Effect of SVM regularization
+                parameter C on validation accuracy.
+            </figcaption>
+        </figure>
+
+        <!-- SECTION 6 -->
+
+        <h3>6. Extra Credit: Nonlinear RBF SVM</h3>
+
+        <p>
+            A nonlinear Support Vector Machine using
+            the Radial Basis Function kernel was
+            implemented to investigate whether nonlinear
+            decision boundaries improve scene recognition.
+        </p>
+
+        <h4>6.1 Implementation</h4>
+
+        <ul>
+            <li>Feature representation: Bag-of-SIFT</li>
+            <li>Vocabulary size: 400</li>
+            <li>Classifier: RBF SVM</li>
+            <li>C = 5</li>
+            <li>Gamma = 1</li>
+        </ul>
+
+        <h4>6.2 Results</h4>
+
+        <table>
+            <tr>
+                <th>Classifier</th>
+                <th>Accuracy</th>
+                <th>Evaluation</th>
+            </tr>
+
+            <tr>
+                <td>Linear SVM (400 words)</td>
+                <td>68.27%</td>
+                <td>Test</td>
+            </tr>
+
+            <tr>
+                <td>RBF SVM (400 words)</td>
+                <td>67.33%</td>
+                <td>Validation</td>
+            </tr>
+
+            <tr>
+                <td>RBF SVM (400 words)</td>
+                <td>70.20%</td>
+                <td>Test</td>
+            </tr>
+        </table>
+
+        <p>
+            The RBF SVM achieved 70.20% test accuracy,
+            improving upon the 400-word Linear SVM
+            test result by 1.93 percentage points.
+        </p>
+
+        <figure>
+            <img src="rbf_400_confusion.png"
+                 alt="RBF SVM Confusion Matrix">
+            <figcaption>
+                Figure 7: Confusion matrix for
+                the 400-word RBF SVM classifier.
+            </figcaption>
+        </figure>
+
+        <!-- SECTION 7 -->
+
+        <h3>7. Extra Credit: Spatial Pyramid Matching</h3>
+
+        <h4>7.1 Motivation</h4>
+
+        <p>
+            Standard Bag-of-SIFT histograms discard
+            the spatial locations of local image features.
+            Two images may have similar visual-word
+            histograms even when the visual patterns
+            appear in different regions.
+        </p>
+
+        <p>
+            Spatial Pyramid Matching addresses this
+            limitation by dividing each image into
+            multiple spatial grids and calculating
+            visual-word histograms for each region.
+        </p>
+
+        <h4>7.2 Spatial Pyramid Representation</h4>
+
+        <p>
+            Three spatial pyramid levels were used:
+        </p>
+
+        <ul>
+            <li>
+                Level 0: 1 × 1 grid, weight 0.25
+            </li>
+            <li>
+                Level 1: 2 × 2 grid, weight 0.25
+            </li>
+            <li>
+                Level 2: 4 × 4 grid, weight 0.50
+            </li>
+        </ul>
+
+        <p>
+            The three levels produce a total of
+            1 + 4 + 16 = 21 spatial regions.
+        </p>
+
+        <p>
+            With 400 visual words, the resulting
+            feature vector has:
+        </p>
+
+        <p>
+            <strong>
+                21 × 400 = 8,400 dimensions
+            </strong>
+        </p>
+
+        <p>
+            Spatial histograms are weighted,
+            concatenated, and L2 normalized.
+        </p>
+
+        <p>
+            The implementation is provided in
+            <code>code/spm_extra_credit.py</code>.
+        </p>
+
+        <h4>7.3 Linear and RBF SVM Comparison</h4>
+
+        <table>
+            <tr>
+                <th>SPM Classifier</th>
+                <th>Validation Accuracy</th>
+            </tr>
+
+            <tr>
+                <td>Linear SVM (C = 5)</td>
+                <td>74.67%</td>
+            </tr>
+
+            <tr>
+                <td>RBF SVM (C = 5, gamma = 1)</td>
+                <td>70.67%</td>
+            </tr>
+        </table>
+
+        <p>
+            Linear SVM performed better than RBF SVM
+            using Spatial Pyramid features in the
+            validation experiment.
+        </p>
+
+        <h4>7.4 SPM Hyperparameter Tuning</h4>
+
+        <p>
+            Different values of C were tested
+            to optimize the Linear SVM classifier.
+        </p>
+
+        <table>
+            <tr>
+                <th>C Value</th>
+                <th>Validation Accuracy</th>
+            </tr>
+
+            <tr><td>0.1</td><td>67.33%</td></tr>
+            <tr><td>1</td><td>73.00%</td></tr>
+            <tr><td>5</td><td>74.67%</td></tr>
+            <tr class="best">
+                <td>10</td>
+                <td>75.00%</td>
+            </tr>
+            <tr><td>50</td><td>74.67%</td></tr>
+        </table>
+
+        <p>
+            The highest validation accuracy was
+            75.00%, achieved using C = 10.
+        </p>
+
+        <h4>7.5 Final SPM Test Results</h4>
+
+        <p>
+            The final Linear SVM was trained on all
+            1,500 training images using the
+            8,400-dimensional SPM representation.
+        </p>
+
+        <p>
+            The trained classifier was evaluated
+            on the 1,500 test images.
+        </p>
+
+        <div class="highlight">
+            <strong>
+                Final SPM Test Accuracy: 75.93%
+            </strong>
+            <p>
+                Improvement over the original
+                Bag-of-SIFT + Linear SVM:
+                8.93 percentage points.
+            </p>
+            <p>
+                Improvement over the 400-word
+                RBF SVM:
+                5.73 percentage points.
+            </p>
+        </div>
+
+        <figure>
+            <img src="spm_400_confusion.png"
+                 alt="Spatial Pyramid Matching Confusion Matrix">
+            <figcaption>
+                Figure 8: Confusion matrix for
+                Spatial Pyramid Matching with
+                Linear SVM (C = 10).
+                Test accuracy: 75.93%.
+            </figcaption>
+        </figure>
+
+        <!-- SECTION 8 -->
+
+        <h3>8. Overall Model Comparison</h3>
+
+        <table>
+            <tr>
+                <th>Method</th>
+                <th>Test Accuracy</th>
+            </tr>
+
+            <tr>
+                <td>
+                    Tiny Images + Nearest Neighbor
+                </td>
+                <td>22.27%</td>
+            </tr>
+
+            <tr>
+                <td>
+                    Bag-of-SIFT + Nearest Neighbor
+                </td>
+                <td>53.00%</td>
+            </tr>
+
+            <tr>
+                <td>
+                    Bag-of-SIFT + Linear SVM
+                    (200 words)
+                </td>
+                <td>67.00%</td>
+            </tr>
+
+            <tr>
+                <td>
+                    Bag-of-SIFT + Linear SVM
+                    (400 words)
+                </td>
+                <td>68.27%</td>
+            </tr>
+
+            <tr>
+                <td>
+                    Bag-of-SIFT + RBF SVM
+                    (400 words)
+                </td>
+                <td>70.20%</td>
+            </tr>
+
+            <tr class="best">
+                <td>
+                    Spatial Pyramid Matching +
+                    Linear SVM (400 words)
+                </td>
+                <td>75.93%</td>
+            </tr>
+        </table>
+
+        <!-- SECTION 9 -->
+
+        <h3>9. Discussion</h3>
+
+        <p>
+            The experiments demonstrate that image
+            feature representation plays a significant
+            role in scene recognition accuracy.
+        </p>
+
+        <p>
+            Tiny Image features achieved the lowest
+            performance because they provide a simple
+            representation of image appearance.
+        </p>
+
+        <p>
+            Bag-of-SIFT features improved recognition
+            performance by representing local image
+            patterns using visual-word histograms.
+        </p>
+
+        <p>
+            Linear SVM improved classification
+            accuracy compared with Nearest Neighbor.
+            The nonlinear RBF SVM achieved an additional
+            improvement using the 400-word vocabulary.
+        </p>
+
+        <p>
+            Spatial Pyramid Matching produced the
+            highest observed accuracy because it
+            incorporates spatial information that
+            standard Bag-of-SIFT histograms discard.
+        </p>
+
+        <p class="note">
+            <strong>Evaluation limitations:</strong>
+            Some model choices, including vocabulary size,
+            were explored using test-set results.
+            Therefore, the final comparisons are exploratory
+            rather than fully independent estimates of
+            generalization performance.
+            Additionally, the visual vocabulary was
+            constructed before the validation splits,
+            so the validation experiments do not
+            represent a completely independent
+            feature-learning pipeline.
+        </p>
+
+        <!-- SECTION 10 -->
+
+        <h3>10. Conclusion</h3>
+
+        <p>
+            This assignment implemented and evaluated
+            multiple approaches for scene recognition,
+            including Tiny Images, Bag-of-SIFT,
+            Nearest Neighbor classification, and
+            Support Vector Machines.
+        </p>
+
+        <p>
+            Additional experiments examined visual
+            vocabulary size, repeated stratified
+            evaluation, classifier hyperparameters,
+            nonlinear SVM classification, and
+            Spatial Pyramid Matching.
+        </p>
+
+        <p>
+            The best-performing model used
+            Spatial Pyramid Matching with
+            400 visual words and Linear SVM (C = 10),
+            achieving 75.93% test accuracy.
+        </p>
+
+        <p>
+            Overall, the results suggest that
+            incorporating spatial information into
+            image representations can substantially
+            improve scene recognition performance.
+        </p>
+
+        <!-- FOOTER -->
+
+        <footer>
+            <p>
+                ENSE 812 - Assignment 4:
+                Scene Recognition with Bag of Words
+            </p>
+
+            <p>
+                Hafiz Muhammad Abdul Rehman
+            </p>
+        </footer>
+
+    </div>
+
+</body>
+</html>
